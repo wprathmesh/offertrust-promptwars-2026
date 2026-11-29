@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OfferTrust — Verified Recruitment & Offer Transparency Portal | PromptWars 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              navy: '#090f1d',
+              slate: '#0f172a',
+              card: '#162035',
+              emerald: '#10b981',
+              indigo: '#4f46e5',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom subtle animations and scrollbars */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    @keyframes scanline {
+      0% { transform: translateY(0%); opacity: 0.9; }
+      50% { transform: translateY(100%); opacity: 1; }
+      100% { transform: translateY(0%); opacity: 0.9; }
+    }
+    .scan-bar {
+      animation: scanline 1.6s ease-in-out infinite;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+    /* Custom sleek scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased selection:bg-indigo-600 selection:text-white">
+
+  <!-- Toast Notification Container (Replaces alert() completely) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Institutional Security & Hackathon Banner -->
+  <div class="bg-[#070d19] text-slate-300 text-xs border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-semibold text-[11px]">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          CRYPT-LEDGER ACTIVE
+        </span>
+        <span class="hidden sm:inline text-slate-400">CODEX MONARCH COMMUNITY • <strong class="text-white font-semibold">PromptWars 2026</strong> Hackathon Build</span>
+        <span class="sm:hidden text-slate-300 font-medium">PromptWars 2026 • OfferTrust</span>
+      </div>
+      <div class="flex items-center gap-4 text-[11px] font-mono-code">
+        <span class="text-slate-400">Verified Offers: <strong id="stat-offers" class="text-emerald-400">1,428</strong></span>
+        <span class="text-slate-400">Fraud Blocked: <strong id="stat-fraud" class="text-rose-400">63</strong></span>
+        <span class="hidden md:inline text-slate-400">Orgs: <strong class="text-indigo-400">114</strong></span>
+        <span class="hidden lg:inline text-slate-400">Consent Audits: <strong id="stat-consents" class="text-amber-400">3,892</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navigation Bar with Persona Role Switcher -->
+  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3">
+        
+        <!-- Brand Identity -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 via-teal-600 to-indigo-600 flex items-center justify-center shadow-md shadow-emerald-950/50 border border-white/15">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-white font-extrabold text-lg tracking-tight">Offer<span class="text-emerald-400">Trust</span></span>
+                <span class="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-semibold">v2.6 Zero-Trust</span>
+              </div>
+              <p class="text-[11px] text-slate-400 leading-tight">Verified Recruitment &amp; Consent Offer Ledger</p>
+            </div>
+          </div>
+
+          <!-- Mobile Notification & Quick Action -->
+          <div class="flex items-center gap-2 lg:hidden">
+            <button onclick="toggleNotifications()" class="relative p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+              </svg>
+              <span id="notif-badge-mobile" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">3</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Instant Persona Switcher Pills (Judges Demo Control) -->
+        <div class="flex flex-wrap items-center gap-1.5 bg-slate-950/90 p-1.5 rounded-2xl border border-slate-800">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-2 hidden xl:inline">Active Persona:</span>
+          
+          <button id="role-btn-candidate" onclick="switchRole('candidate')" class="role-switch-btn flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all bg-emerald-600 text-white shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" /></svg>
+            <span>Candidate <span class="hidden sm:inline opacity-85">(Aarav)</span></span>
+          </button>
+
+          <button id="role-btn-hr" onclick="switchRole('hr')" class="role-switch-btn flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" /></svg>
+            <span>HR &amp; Company <span class="hidden sm:inline opacity-85">(Priya)</span></span>
+          </button>
+
+          <button id="role-btn-admin" onclick="switchRole('admin')" class="role-switch-btn flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" /></svg>
+            <span>Placement &amp; Admin <span class="hidden sm:inline opacity-85">(Dr. Verma)</span></span>
+          </button>
+        </div>
+
+        <!-- Desktop Notification & Active Persona Profile -->
+        <div class="hidden lg:flex items-center gap-3 relative">
+          <button onclick="toggleNotifications()" class="relative p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition" title="Live Verification Alerts">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+            </svg>
+            <span id="notif-badge-desktop" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">3</span>
+          </button>
+
+          <div id="active-persona-chip" class="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/80">
+            <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center font-bold text-xs">AS</div>
+            <div class="leading-tight">
+              <p class="text-xs font-semibold text-white">Aarav Sharma</p>
+              <p class="text-[10px] text-emerald-400 font-mono-code">CAND-2026-0419 • Verified</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Secondary Module Sub-Navigation -->
+      <div class="flex items-center gap-1 overflow-x-auto pb-2.5 pt-1 border-t border-slate-800/80 text-xs">
+        <button onclick="switchSection('workspace')" id="nav-tab-workspace" class="subnav-tab px-3.5 py-1.5 rounded-lg font-semibold bg-white/10 text-white whitespace-nowrap transition">
+          Primary Workspace
+        </button>
+        <button onclick="switchSection('analytics')" id="nav-tab-analytics" class="subnav-tab px-3.5 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white hover:bg-white/5 whitespace-nowrap transition flex items-center gap-1.5">
+          <span>Market Transparency &amp; CTC Benchmarks</span>
+          <span class="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 text-[10px]">Zero-PII</span>
+        </button>
+        <button onclick="switchSection('governance')" id="nav-tab-governance" class="subnav-tab px-3.5 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white hover:bg-white/5 whitespace-nowrap transition flex items-center gap-1.5">
+          <span>Fraud Reporting &amp; Blacklist Registry</span>
+          <span id="blacklist-count-pill" class="px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-300 text-[10px] font-mono-code">4</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Dropdown Notification Panel -->
+    <div id="notification-dropdown" class="hidden absolute right-4 sm:right-8 top-28 lg:top-20 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 z-50 overflow-hidden animate-fade-in">
+      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wider">Live Cryptographic Alerts</span>
+        <button onclick="markNotificationsRead()" class="text-[11px] text-emerald-400 hover:underline">Mark all read</button>
+      </div>
+      <div id="notification-list" class="divide-y divide-slate-100 max-h-80 overflow-y-auto"></div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: ROLE-SPECIFIC PRIMARY WORKSPACE                            -->
+    <!-- ===================================================================== -->
+    <div id="section-workspace" class="space-y-6">
+
+      <!-- =================================================================== -->
+      <!-- VIEW A: CANDIDATE PORTAL (Aarav Sharma)                             -->
+      <!-- =================================================================== -->
+      <div id="view-candidate" class="space-y-6 animate-fade-in">
+        
+        <!-- Candidate Hero Banner -->
+        <div class="bg-gradient-to-r from-slate-900 via-[#101c33] to-indigo-950 rounded-2xl p-5 sm:p-6 text-white shadow-lg border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">KYC &amp; University Verified</span>
+              <span class="text-xs font-mono-code text-slate-400">ID: CAND-2026-0419</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Welcome back, Aarav Sharma</h1>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">B.Tech Computer Science (Batch of 2026) • National Institute of Technology. Your verified offers are cryptographically sealed—you control exactly what recruiters can inspect.</p>
+          </div>
+          <div class="flex flex-wrap sm:flex-nowrap gap-2.5 shrink-0">
+            <button onclick="openCompareModal()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white transition flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+              Compare Offers
+            </button>
+            <button onclick="scrollToId('ai-ocr-box')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white shadow-md shadow-emerald-950/40 transition flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" /></svg>
+              Verify New Offer Letter
+            </button>
+          </div>
+        </div>
+
+        <!-- Candidate KPI Summary Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Verified Active Offers</p>
+            <p id="cand-kpi-count" class="text-2xl font-extrabold text-slate-900 mt-1">3</p>
+            <p class="text-[11px] text-emerald-600 font-medium mt-1">100% Cryptographically Signed</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Highest Verified CTC</p>
+            <p id="cand-kpi-max-ctc" class="text-2xl font-extrabold text-indigo-600 mt-1">₹24.5 LPA</p>
+            <p class="text-[11px] text-slate-500 mt-1">₹18.0L Fixed + Variable/ESOP</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Pending HR Consent Requests</p>
+            <p id="cand-kpi-requests" class="text-2xl font-extrabold text-amber-600 mt-1">1</p>
+            <p class="text-[11px] text-slate-500 mt-1">Zero data shared without approval</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Acceptance Lock Status</p>
+            <p id="cand-kpi-accepted" class="text-xl font-extrabold text-emerald-600 mt-1">No Conflict</p>
+            <p class="text-[11px] text-slate-500 mt-1">Single-acceptance integrity active</p>
+          </div>
+        </div>
+
+        <!-- Main Candidate Grid: Offers Vault + Consent Center & AI OCR Scanner -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          
+          <!-- Left 7 Cols: My Verified Offers Vault -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900">My Verified Offer Vault</h2>
+                <p class="text-xs text-slate-500">Official offers issued by verified organizations or validated via AI-OCR.</p>
+              </div>
+              <span class="text-xs font-mono-code px-2.5 py-1 rounded-lg bg-slate-200/70 text-slate-700 font-semibold">SHA-256 Sealed</span>
+            </div>
+
+            <div id="candidate-offers-list" class="space-y-4">
+              <!-- Dynamically rendered offer cards -->
+            </div>
+          </div>
+
+          <!-- Right 5 Cols: Consent Control Center & AI-OCR Verification Simulator -->
+          <div class="lg:col-span-5 space-y-6">
+            
+            <!-- Incoming HR Consent Approval Queue -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" /></svg>
+                  <h3 class="text-sm font-bold">Consent &amp; Privacy Control Center</h3>
+                </div>
+                <span class="text-[10px] font-mono-code uppercase bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded border border-amber-500/30">GDPR / DPDP Ready</span>
+              </div>
+
+              <div class="p-5 space-y-4">
+                <div>
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Incoming HR Verification Requests</h4>
+                  <div id="consent-requests-list" class="space-y-2.5">
+                    <!-- Dynamically rendered consent requests -->
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100">
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Global Candidate Privacy Defaults</h4>
+                  <div class="space-y-2.5 text-xs">
+                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer hover:bg-slate-100/70 transition">
+                      <div>
+                        <p class="font-semibold text-slate-800">Allow HR to verify competing offer existence</p>
+                        <p class="text-[11px] text-slate-500">Confirms Yes/No without exposing employer name</p>
+                      </div>
+                      <input type="checkbox" id="privacy-toggle-existence" checked onchange="updatePrivacySetting('existence', this.checked)" class="w-4 h-4 accent-emerald-600 rounded cursor-pointer" />
+                    </label>
+                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer hover:bg-slate-100/70 transition">
+                      <div>
+                        <p class="font-semibold text-slate-800">Share Fixed vs. Variable CTC breakdown</p>
+                        <p class="text-[11px] text-slate-500">Only unlocked for explicitly approved HR teams</p>
+                      </div>
+                      <input type="checkbox" id="privacy-toggle-ctc" checked onchange="updatePrivacySetting('ctc', this.checked)" class="w-4 h-4 accent-emerald-600 rounded cursor-pointer" />
+                    </label>
+                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer hover:bg-slate-100/70 transition">
+                      <div>
+                        <p class="font-semibold text-slate-800">Mask Issuing Company Name until Final Round</p>
+                        <p class="text-[11px] text-slate-500">Displays "Verified Tier-1 Product Co." to external HR</p>
+                      </div>
+                      <input type="checkbox" id="privacy-toggle-mask" onchange="updatePrivacySetting('maskCompany', this.checked)" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI-OCR Offer Upload & Tamper Detection Simulator -->
+            <div id="ai-ocr-box" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="px-5 py-4 bg-gradient-to-r from-indigo-950 to-slate-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>
+                  <h3 class="text-sm font-bold">AI-OCR Offer Letter &amp; Tamper Scanner</h3>
+                </div>
+                <span class="text-[10px] font-mono-code bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded border border-indigo-500/30">Forensic v4.2</span>
+              </div>
+
+              <div class="p-5 space-y-4">
+                <p class="text-xs text-slate-600">Upload an offer PDF to extract CTC components via OCR, verify digital signatures, and detect font/metadata tampering.</p>
+
+                <!-- File Dropzone -->
+                <label class="block border-2 border-dashed border-slate-300 hover:border-indigo-500 rounded-xl p-4 text-center cursor-pointer bg-slate-50/70 hover:bg-indigo-50/30 transition">
+                  <input type="file" id="offer-file-input" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.txt" class="hidden" onchange="handleCustomFileUpload(event)" />
+                  <svg class="w-7 h-7 text-indigo-500 mx-auto mb-1.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12l-3-3m0 0l-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>
+                  <p class="text-xs font-semibold text-slate-800">Drop Offer Letter PDF here or <span class="text-indigo-600 underline">Browse</span></p>
+                  <p class="text-[11px] text-slate-400 mt-0.5">AI Document Classifier strictly blocks Resumes, CVs &amp; Non-Offer files</p>
+                </label>
+
+                <!-- Instant Demo Preset Triggers for Hackathon Judges -->
+                <div class="space-y-2">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">One-Click Judge Test Samples:</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <button onclick="runOcrSimulation('authentic')" class="px-2.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-semibold flex items-center justify-center gap-1.5 transition">
+                      <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                      Authentic Offer
+                    </button>
+                    <button onclick="runOcrSimulation('tampered')" class="px-2.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-[11px] font-semibold flex items-center justify-center gap-1.5 transition">
+                      <span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
+                      Tampered / Fake
+                    </button>
+                    <button onclick="runOcrSimulation('resume')" class="px-2.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-semibold flex items-center justify-center gap-1.5 transition">
+                      <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+                      Wrong Doc (CV)
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Animated Scanner Progress & Output -->
+                <div id="ocr-scan-stage" class="hidden rounded-xl border border-slate-200 bg-slate-950 text-slate-200 p-4 relative overflow-hidden">
+                  <div id="ocr-scanline" class="scan-bar absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-emerald-400 to-transparent"></div>
+                  <div class="flex items-center justify-between text-xs mb-2">
+                    <span class="font-mono-code text-emerald-400 font-semibold" id="ocr-status-label">Initializing AI-OCR Pipeline...</span>
+                    <span class="font-mono-code text-slate-400" id="ocr-progress-pct">25%</span>
+                  </div>
+                  <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                    <div id="ocr-progress-bar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 25%"></div>
+                  </div>
+                  <p class="text-[11px] text-slate-400 font-mono-code mt-2" id="ocr-step-detail">Checking X.509 certificate chain &amp; DKIM domain signature...</p>
+                </div>
+
+                <div id="ocr-result-box" class="hidden"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- VIEW B: HR & COMPANY PORTAL (Priya Nair - TechNova Systems)         -->
+      <!-- =================================================================== -->
+      <div id="view-hr" class="hidden space-y-6 animate-fade-in">
+        
+        <!-- HR Hero Banner -->
+        <div class="bg-gradient-to-r from-slate-900 via-[#131d36] to-emerald-950 rounded-2xl p-5 sm:p-6 text-white shadow-lg border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Verified Employer • CIN: U72200KA2018PTC</span>
+              <span class="text-xs font-mono-code text-emerald-400">Domain: @technovasystems.in</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight">TechNova Systems — Enterprise HR Console</h1>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">Logged in as <strong class="text-white">Priya Nair</strong> (Talent Acquisition Lead). Issue cryptographically signed offers, run consent-backed candidate offer checks, and verify uploaded offer documents.</p>
+          </div>
+          <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3 shrink-0">
+            <div class="text-right">
+              <p class="text-[11px] text-slate-400">Company Trust Score</p>
+              <p class="text-lg font-extrabold text-emerald-400">99.4 / 100</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold">A+</div>
+          </div>
+        </div>
+
+        <!-- HR 3-Column Operational Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          
+          <!-- Left 6 Cols: Issue Official Verified Offer -->
+          <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+                <h2 class="text-sm font-bold">Issue Official Verified Offer Letter</h2>
+              </div>
+              <span class="text-[10px] font-mono-code text-emerald-400 bg-emerald-500/15 px-2 py-0.5 rounded border border-emerald-500/30">Auto-Mints Offer ID</span>
+            </div>
+
+            <form id="issue-offer-form" onsubmit="handleIssueOffer(event)" class="p-5 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Candidate OfferTrust ID</label>
+                  <input type="text" id="hr-cand-id" value="CAND-2026-0419" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono-code focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Candidate Full Name</label>
+                  <input type="text" id="hr-cand-name" value="Aarav Sharma" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Role / Designation</label>
+                  <input type="text" id="hr-role" placeholder="e.g. Cloud Platform Engineer" value="SDE-1 (Distributed Systems)" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Work Location</label>
+                  <input type="text" id="hr-location" value="Bengaluru (Hybrid)" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Fixed Pay (LPA ₹)</label>
+                  <input type="number" step="0.1" id="hr-fixed" value="18.5" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono-code focus:ring-2 focus:ring-indigo-500 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Variable / Bonus (LPA)</label>
+                  <input type="number" step="0.1" id="hr-variable" value="2.5" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono-code focus:ring-2 focus:ring-indigo-500 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Joining / ESOP (LPA)</label>
+                  <input type="number" step="0.1" id="hr-bonus" value="3.0" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono-code focus:ring-2 focus:ring-indigo-500 outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Offer Expiry Date</label>
+                  <input type="date" id="hr-expiry" value="2026-12-15" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-indigo-500 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Issuing Organization</label>
+                  <input type="text" id="hr-company" value="TechNova Systems" readonly class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-100 text-slate-600 text-xs font-semibold" />
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-100 text-[11px] text-indigo-900 flex items-start gap-2">
+                <svg class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                <span>Issuing this offer anchors a tamper-proof SHA-256 record on OfferTrust and immediately pushes it to the Candidate's Vault.</span>
+              </div>
+
+              <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shadow-md transition flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" /></svg>
+                Sign &amp; Issue Official Offer Letter
+              </button>
+            </form>
+          </div>
+
+          <!-- Right 6 Cols: Consent-Gated Cross-Offer Check & Document Authenticity Verifier -->
+          <div class="lg:col-span-6 space-y-6">
+            
+            <!-- Consent-Gated Cross-Offer Verification -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+                  <h2 class="text-sm font-bold">Consent-Based Candidate Offer Check</h2>
+                </div>
+                <span class="text-[10px] font-mono-code text-amber-300 bg-amber-500/15 px-2 py-0.5 rounded border border-amber-500/30">Consent Enforced</span>
+              </div>
+
+              <div class="p-5 space-y-4">
+                <p class="text-xs text-slate-600">Check whether a candidate holds competing verified offers and inspect authorized CTC details—strictly subject to candidate approval.</p>
+                
+                <div class="flex gap-2">
+                  <input type="text" id="hr-search-cand-input" value="CAND-2026-0419" placeholder="Enter Candidate ID (e.g. CAND-2026-0419)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono-code focus:ring-2 focus:ring-emerald-500 outline-none" />
+                  <button onclick="runHrCandidateCheck()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                    Verify Status
+                  </button>
+                </div>
+
+                <!-- Dynamic Consent Gate Result -->
+                <div id="hr-candidate-check-result">
+                  <!-- Rendered via JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Instant Offer ID / Document Hash Verifier -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="px-5 py-4 bg-slate-800 text-white flex items-center justify-between">
+                <h2 class="text-sm font-bold flex items-center gap-2">
+                  <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>
+                  Verify Offer ID / Cryptographic Hash
+                </h2>
+                <span class="text-[10px] font-mono-code text-slate-300">Public Ledger Lookup</span>
+              </div>
+              <div class="p-5 space-y-3">
+                <div class="flex flex-wrap gap-1.5 text-[11px]">
+                  <span class="text-slate-500">Quick sample IDs:</span>
+                  <button onclick="verifyOfferIdLookup('OT-2026-8841')" class="font-mono-code text-indigo-600 hover:underline font-semibold">OT-2026-8841</button>
+                  <span class="text-slate-300">•</span>
+                  <button onclick="verifyOfferIdLookup('OT-2026-9104')" class="font-mono-code text-indigo-600 hover:underline font-semibold">OT-2026-9104</button>
+                  <span class="text-slate-300">•</span>
+                  <button onclick="verifyOfferIdLookup('OT-2026-FAKE')" class="font-mono-code text-rose-600 hover:underline font-semibold">OT-2026-FAKE</button>
+                </div>
+                <div class="flex gap-2">
+                  <input type="text" id="offer-id-lookup-input" placeholder="Enter Offer ID (e.g. OT-2026-8841)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono-code focus:ring-2 focus:ring-indigo-500 outline-none" />
+                  <button onclick="verifyOfferIdLookup()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+                    Audit Hash
+                  </button>
+                </div>
+                <div id="offer-id-lookup-result" class="hidden"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Company Issued Offers Ledger Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Organization Issued Offers Ledger</h3>
+              <p class="text-xs text-slate-500">Real-time status tracking across all offers issued on OfferTrust.</p>
+            </div>
+            <span class="text-xs font-mono-code text-slate-500">Auto-synced with Candidate Vault</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200">
+                  <th class="py-3 px-4 font-bold">Offer ID</th>
+                  <th class="py-3 px-4 font-bold">Candidate</th>
+                  <th class="py-3 px-4 font-bold">Company &amp; Role</th>
+                  <th class="py-3 px-4 font-bold">Verified CTC</th>
+                  <th class="py-3 px-4 font-bold">Status</th>
+                  <th class="py-3 px-4 font-bold text-right">Audit Trail</th>
+                </tr>
+              </thead>
+              <tbody id="hr-offers-table-body" class="divide-y divide-slate-100">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- VIEW C: PLACEMENT CELL & TRUST ADMIN PORTAL (Dr. R.K. Verma)        -->
+      <!-- =================================================================== -->
+      <div id="view-admin" class="hidden space-y-6 animate-fade-in">
+        
+        <!-- Admin Hero Banner -->
+        <div class="bg-gradient-to-r from-slate-950 via-slate-900 to-rose-950 rounded-2xl p-5 sm:p-6 text-white shadow-lg border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">Governance &amp; Trust Oversight</span>
+              <span class="text-xs font-mono-code text-slate-400">Placement Cell &amp; Consortium Admin</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Placement Cell &amp; Fraud Governance Console</h1>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">Logged in as <strong class="text-white">Dr. R.K. Verma</strong> (Dean of Placements &amp; OfferTrust Arbitrator). Monitor campus placement integrity, review evidence-backed fraud reports, and adjudicate blacklist appeals.</p>
+          </div>
+          <button onclick="switchSection('governance')" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white shadow-md transition shrink-0">
+            Open Blacklist &amp; Appeals Registry →
+          </button>
+        </div>
+
+        <!-- Admin Governance Metrics -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Campus Placement Verification</p>
+            <p class="text-2xl font-extrabold text-emerald-600 mt-1">98.7%</p>
+            <p class="text-[11px] text-slate-500 mt-1">412 / 417 offers cryptographically verified</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Duplicate Acceptance Alerts</p>
+            <p id="admin-duplicate-count" class="text-2xl font-extrabold text-amber-600 mt-1">0 Active</p>
+            <p class="text-[11px] text-slate-500 mt-1">Real-time lock prevents double-joining</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Flagged / Under Review</p>
+            <p id="admin-flagged-count" class="text-2xl font-extrabold text-rose-600 mt-1">4 Cases</p>
+            <p class="text-[11px] text-slate-500 mt-1">Evidence-backed investigation required</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Verified Employers Whitelisted</p>
+            <p class="text-2xl font-extrabold text-indigo-600 mt-1">114 Orgs</p>
+            <p class="text-[11px] text-slate-500 mt-1">MCA CIN &amp; DNS DKIM verified</p>
+          </div>
+        </div>
+
+        <!-- Admin Live Master Ledger & Pending Fraud Review -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+              <h3 class="text-sm font-bold">Live Offer Ledger &amp; Duplicate Anomaly Monitor</h3>
+              <span class="text-[10px] font-mono-code text-emerald-400">Real-Time Audit</span>
+            </div>
+            <div class="p-5 space-y-3" id="admin-master-offers-list">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 bg-rose-950 text-white flex items-center justify-between">
+              <h3 class="text-sm font-bold">Priority Fraud &amp; Appeal Queue</h3>
+              <span class="text-[10px] font-mono-code bg-rose-500/20 text-rose-200 px-2 py-0.5 rounded">Action Required</span>
+            </div>
+            <div class="p-5 space-y-3" id="admin-priority-cases">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: TRANSPARENCY & MARKET ANALYTICS DASHBOARD                  -->
+    <!-- ===================================================================== -->
+    <div id="section-analytics" class="hidden space-y-6 animate-fade-in">
+      <div class="bg-slate-900 text-white rounded-2xl p-6 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Differential Privacy Enforced</span>
+            <span class="text-xs font-mono-code text-slate-400">Zero-PII Verified Compensation Benchmarks</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold">Recruitment Transparency &amp; Verified CTC Index (2026)</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Aggregated exclusively from cryptographically signed offers on OfferTrust. Individual identities and unconsented employer names are never exposed.</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <label class="text-xs text-slate-400 font-medium">Filter Tier:</label>
+          <select id="analytics-tier-filter" onchange="renderAnalyticsCharts()" class="bg-slate-800 border border-slate-700 text-white text-xs rounded-xl px-3 py-2 focus:ring-2 focus:ring-emerald-500 outline-none">
+            <option value="all">All Verified Companies (114)</option>
+            <option value="tier1">Tier-1 Product &amp; Global Tech</option>
+            <option value="fintech">High-Growth FinTech &amp; AI</option>
+            <option value="enterprise">Enterprise &amp; Consulting</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Role Benchmark Cards & Interactive Bar Visualization -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Verified Compensation Breakdown by Role (INR LPA)</h3>
+              <p class="text-xs text-slate-500">Comparing Verified Fixed Base vs. Variable/ESOP components across 1,428 signed offers.</p>
+            </div>
+            <div class="flex items-center gap-4 text-xs">
+              <span class="flex items-center gap-1.5 font-medium text-slate-700"><span class="w-3 h-3 rounded-sm bg-indigo-600 inline-block"></span> Fixed Base</span>
+              <span class="flex items-center gap-1.5 font-medium text-slate-700"><span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span> Variable + ESOP</span>
+            </div>
+          </div>
+
+          <div id="analytics-bars-container" class="space-y-5 pt-2">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Right 4 Cols: Ecosystem Integrity & Offer Conversion Insights -->
+        <div class="lg:col-span-4 space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <h3 class="text-sm font-bold text-slate-900">Offer Authenticity &amp; Decline Insights</h3>
+            <div class="space-y-3 text-xs">
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200/80">
+                <div class="flex justify-between font-bold text-emerald-900">
+                  <span>Verified Authentic Rate</span>
+                  <span>95.7%</span>
+                </div>
+                <p class="text-[11px] text-emerald-700 mt-1">1,428 offers passed X.509 signature &amp; employer domain checks.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-rose-50 border border-rose-200/80">
+                <div class="flex justify-between font-bold text-rose-900">
+                  <span>Fake / Inflated Letters Blocked</span>
+                  <span>4.3% (63)</span>
+                </div>
+                <p class="text-[11px] text-rose-700 mt-1">Top anomalies: Altered CTC digits (54%), spoofed HR domains (31%), non-existent CIN (15%).</p>
+              </div>
+              <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200/80">
+                <div class="flex justify-between font-bold text-indigo-900">
+                  <span>Joining Reliability Lift</span>
+                  <span>+38.4%</span>
+                </div>
+                <p class="text-[11px] text-indigo-700 mt-1">Transparent fixed-vs-variable clarity reduces last-minute offer reneging.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-900 text-white rounded-2xl p-5 border border-slate-800 space-y-2.5">
+            <span class="text-[10px] font-mono-code uppercase tracking-wider text-emerald-400">Privacy Guarantee</span>
+            <h4 class="text-sm font-bold">How Zero-PII Aggregation Works</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">OfferTrust computes cohort medians only when a role bucket contains ≥ 15 verified offers from ≥ 5 distinct organizations, preventing reverse-identification of any candidate or recruiter.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: FRAUD REPORTING, AUDIT TRAIL & BLACKLIST REGISTRY          -->
+    <!-- ===================================================================== -->
+    <div id="section-governance" class="hidden space-y-6 animate-fade-in">
+      
+      <div class="bg-gradient-to-r from-slate-900 to-rose-950 text-white rounded-2xl p-6 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">Due-Process &amp; Evidence-Backed Governance</span>
+          <h2 class="text-xl sm:text-2xl font-bold mt-1.5">Fraud Reporting, Audit Trail &amp; Blacklist Registry</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-3xl">Every blacklisting action requires verified cryptographic or forensic evidence, multi-party review, and a formal right-to-appeal workflow.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left 4 Cols: Report Suspicious Offer / Recruitment Fraud -->
+        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden h-fit">
+          <div class="px-5 py-4 bg-rose-900 text-white flex items-center justify-between">
+            <h3 class="text-sm font-bold flex items-center gap-2">
+              <svg class="w-4 h-4 text-rose-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>
+              Report Fraud / Fake Offer
+            </h3>
+            <span class="text-[10px] font-mono-code bg-white/10 px-2 py-0.5 rounded">Whistleblower Safe</span>
+          </div>
+
+          <form onsubmit="handleFraudReportSubmit(event)" class="p-5 space-y-3.5 text-xs">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Entity Type</label>
+              <select id="fraud-entity-type" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-rose-500 outline-none">
+                <option value="Fake Agency / Company">Fake Agency / Ghost Company</option>
+                <option value="HR Recruiter">HR Recruiter / Consultant</option>
+                <option value="Candidate">Candidate (Tampered Offer Claim)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Entity Name / Domain / ID</label>
+              <input type="text" id="fraud-entity-name" placeholder="e.g. ApexGlobalCareers.co / OT-2026-9912" required class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-rose-500 outline-none" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Violation Category</label>
+              <select id="fraud-violation" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-rose-500 outline-none">
+                <option value="Forged PDF / Altered CTC Digits">Forged PDF / Altered CTC Digits</option>
+                <option value="Upfront Security Deposit / Job Scam">Upfront Security Deposit / Job Scam</option>
+                <option value="Impersonating Tier-1 HR Domain">Impersonating Tier-1 HR Domain</option>
+                <option value="Multiple Simultaneous Offer Acceptance">Multiple Simultaneous Offer Acceptance</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Evidence Summary &amp; Forensic Notes</label>
+              <textarea id="fraud-evidence" rows="3" placeholder="Provide Offer ID, email header mismatch, or forensic hash details..." required class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-rose-500 outline-none"></textarea>
+            </div>
+            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold shadow-sm transition">
+              Submit Evidence-Backed Report
+            </button>
+          </form>
+        </div>
+
+        <!-- Right 8 Cols: Blacklist & Appeals Registry Table -->
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Verified Blacklist, Investigation &amp; Appeals Ledger</h3>
+              <p class="text-xs text-slate-500">Transparent record of flagged entities, SHA-256 evidence hashes, and appeal decisions.</p>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px]">
+              <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold">Blacklisted</span>
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">Under Review</span>
+              <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-semibold">Appeal Open</span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200">
+                  <th class="py-3 px-4 font-bold">Flagged Entity</th>
+                  <th class="py-3 px-4 font-bold">Violation &amp; Evidence Hash</th>
+                  <th class="py-3 px-4 font-bold">Status</th>
+                  <th class="py-3 px-4 font-bold text-right">Governance Actions</th>
+                </tr>
+              </thead>
+              <tbody id="blacklist-table-body" class="divide-y divide-slate-100">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: OFFER COMPARISON MATRIX                                      -->
+  <!-- ===================================================================== -->
+  <div id="compare-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl border border-slate-200 flex flex-col animate-fade-in">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold">Verified Offer Comparison Matrix</h3>
+          <p class="text-xs text-slate-400">Side-by-side breakdown of your cryptographically verified offers &amp; estimated monthly in-hand.</p>
+        </div>
+        <button onclick="closeModal('compare-modal')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div id="compare-modal-body" class="p-6 overflow-auto">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: IMMUTABLE CRYPTOGRAPHIC AUDIT TRAIL INSPECTOR                -->
+  <!-- ===================================================================== -->
+  <div id="audit-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden shadow-2xl border border-slate-200 flex flex-col animate-fade-in">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>
+          <h3 class="text-base font-bold">Immutable Digital Audit Trail</h3>
+        </div>
+        <button onclick="closeModal('audit-modal')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div id="audit-modal-body" class="p-6 overflow-y-auto space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: SUBMIT APPEAL / ADMIN GOVERNANCE DECISION                    -->
+  <!-- ===================================================================== -->
+  <div id="appeal-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 animate-fade-in">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <h3 class="text-base font-bold" id="appeal-modal-title">Due-Process Appeal &amp; Review</h3>
+        <button onclick="closeModal('appeal-modal')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div id="appeal-modal-body" class="p-6 space-y-4 text-xs">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-white">OfferTrust</span>
+        <span>•</span>
+        <span>Built for <strong class="text-emerald-400">CODEX MONARCH COMMUNITY PromptWars 2026</strong></span>
+      </div>
+      <div class="font-mono-code text-[11px] text-slate-500">
+        SHA-256 Document Anchoring • DPDP Consent Protocol • Zero-PII Analytics
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION STATE & INTERACTIVE LOGIC                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. CENTRALIZED REACTIVE APPLICATION STATE
+    // -------------------------------------------------------------------------
+    const state = {
+      currentRole: 'candidate', // 'candidate' | 'hr' | 'admin'
+      currentSection: 'workspace', // 'workspace' | 'analytics' | 'governance'
+      candidate: {
+        id: 'CAND-2026-0419',
+        name: 'Aarav Sharma',
+        college: 'National Institute of Technology (CSE 2026)',
+        privacy: {
+          existence: true,
+          ctc: true,
+          maskCompany: false
+        }
+      },
+      hrUser: {
+        name: 'Priya Nair',
+        company: 'TechNova Systems',
+        verifiedDomain: 'technovasystems.in'
+      },
+      stats: {
+        verifiedOffers: 1428,
+        fraudBlocked: 63,
+        consentChecks: 3892
+      },
+      // Pre-populated realistic Indian tech recruitment offers
+      offers: [
+        {
+          id: 'OT-2026-8841',
+          candidateId: 'CAND-2026-0419',
+          candidateName: 'Aarav Sharma',
+          company: 'CloudPulse India Pvt Ltd',
+          companyTier: 'Tier-1 Product',
+          role: 'Software Development Engineer - I',
+          location: 'Bengaluru, KA',
+          fixed: 18.0,
+          variable: 2.5,
+          bonus: 4.0,
+          totalCtc: 24.5,
+          status: 'Offered', // Offered, Accepted, Declined, Withdrawn, Joined
+          verificationStatus: 'Verified',
+          hash: '0x9f84c2e1b7a6...44e9d1',
+          issuedDate: '2026-11-18',
+          expiryDate: '2026-12-10',
+          issuerEmail: 'offers@cloudpulse.io',
+          auditTrail: [
+            { time: '2026-11-18 10:14 IST', event: 'Offer Drafted & Digitally Signed', actor: 'CloudPulse HR (X.509 Cert #CP-991)', hash: '0x9f84c2e1...44e9d1' },
+            { time: '2026-11-18 10:14 IST', event: 'Domain & MCA CIN Authenticity Verified', actor: 'OfferTrust Notary Node #02', hash: 'Verified OK' },
+            { time: '2026-11-18 10:15 IST', event: 'Delivered to Candidate Vault (CAND-2026-0419)', actor: 'Zero-Trust Ledger', hash: 'Anchored' }
+          ]
+        },
+        {
+          id: 'OT-2026-9104',
+          candidateId: 'CAND-2026-0419',
+          candidateName: 'Aarav Sharma',
+          company: 'FinStack Technologies',
+          companyTier: 'High-Growth FinTech',
+          role: 'Backend Platform Engineer',
+          location: 'Hyderabad, TS',
+          fixed: 16.5,
+          variable: 2.0,
+          bonus: 2.5,
+          totalCtc: 21.0,
+          status: 'Offered',
+          verificationStatus: 'Verified',
+          hash: '0x3b71a8f0c5d2...88c2a0',
+          issuedDate: '2026-11-22',
+          expiryDate: '2026-12-12',
+          issuerEmail: 'talent@finstack.in',
+          auditTrail: [
+            { time: '2026-11-22 15:40 IST', event: 'Offer Issued via Verified HR Portal', actor: 'FinStack Talent Ops', hash: '0x3b71a8f0...88c2a0' },
+            { time: '2026-11-22 15:40 IST', event: 'Duplicate Acceptance Check Passed', actor: 'OfferTrust Consensus Engine', hash: '0 Conflicts' }
+          ]
+        },
+        {
+          id: 'OT-2026-7729',
+          candidateId: 'CAND-2026-0419',
+          candidateName: 'Aarav Sharma',
+          company: 'NexGen Enterprise Labs',
+          companyTier: 'Enterprise Global',
+          role: 'Associate Data Engineer',
+          location: 'Pune, MH',
+          fixed: 13.0,
+          variable: 1.5,
+          bonus: 1.0,
+          totalCtc: 15.5,
+          status: 'Declined',
+          verificationStatus: 'Verified',
+          hash: '0x7e12d4b9a0f3...19b7e4',
+          issuedDate: '2026-11-05',
+          expiryDate: '2026-11-25',
+          issuerEmail: 'campus@nexgenlabs.com',
+          auditTrail: [
+            { time: '2026-11-05 09:30 IST', event: 'Official Campus Offer Issued', actor: 'NexGen Campus HR', hash: '0x7e12d4b9...19b7e4' },
+            { time: '2026-11-20 18:12 IST', event: 'Candidate Status Updated to Declined', actor: 'Aarav Sharma (Signed Action)', hash: 'State Synced' }
+          ]
+        }
+      ],
+      // Incoming HR Consent Requests for Candidate
+      consentRequests: [
+        {
+          id: 'REQ-501',
+          requesterName: 'Priya Nair',
+          company: 'TechNova Systems',
+          roleContext: 'Final Compensation Benchmarking (SDE-1)',
+          requestedScope: 'Competing Offer Existence + Verified CTC Breakdown',
+          timestamp: '12 mins ago',
+          status: 'Pending' // 'Pending' | 'Approved' | 'Denied'
+        },
+        {
+          id: 'REQ-488',
+          requesterName: 'Vikram Deshmukh',
+          company: 'Zephyr AI Corp',
+          roleContext: 'Pre-Offer Background Check',
+          requestedScope: 'Offer Existence Check Only',
+          timestamp: '2 days ago',
+          status: 'Approved'
+        }
+      ],
+      // Blacklist & Appeals Registry
+      blacklist: [
+        {
+          id: 'BL-2026-014',
+          entityName: 'ApexGlobalCareers.co (Fake Consultancy)',
+          entityType: 'Fake Agency / Company',
+          violation: 'Upfront ₹15,000 "Laptop Deposit" Scam using spoofed Infosys/Wipro logos',
+          evidenceHash: '0xdead812f90a4...e412b9',
+          status: 'Verified Blacklisted',
+          reportedBy: 'Placement Cell NIT & 4 Candidates',
+          decisionReason: 'Confirmed spoofed DNS domain registered 6 days prior; zero MCA registration.',
+          appealNote: null,
+          auditLogs: [
+            { time: '2026-11-10 11:00 IST', event: 'Fraud Report Filed with PDF Header Evidence', actor: 'Placement Coordinator' },
+            { time: '2026-11-11 14:20 IST', event: 'Forensic DNS & DKIM Verification Failed', actor: 'OfferTrust Automated Sentinel' },
+            { time: '2026-11-12 16:00 IST', event: 'Unanimous Consortium Blacklist Approved', actor: 'Dr. R.K. Verma (Admin)' }
+          ]
+        },
+        {
+          id: 'BL-2026-019',
+          entityName: 'Rohan Kulkarni (CAND-2026-1902)',
+          entityType: 'Candidate',
+          violation: 'Submitted PDF with manually altered CTC (₹12 LPA edited to ₹22 LPA)',
+          evidenceHash: '0xfa4419c8e1b2...9012f3',
+          status: 'Appeal Submitted',
+          reportedBy: 'CloudPulse India HR',
+          decisionReason: 'PDF XMP metadata showed Adobe Illustrator edit post-signature; SHA-256 mismatch.',
+          appealNote: 'Candidate claims third-party placement agent altered file without knowledge; requesting 6-month suspension review.',
+          auditLogs: [
+            { time: '2026-11-24 12:10 IST', event: 'Hash Mismatch Flagged by HR Verifier', actor: 'CloudPulse India HR' },
+            { time: '2026-11-25 10:05 IST', event: 'Temporary Blacklist Applied Pending Investigation', actor: 'Trust Governance Panel' },
+            { time: '2026-11-27 17:45 IST', event: 'Formal Appeal & Supporting Statement Submitted', actor: 'Rohan Kulkarni' }
+          ]
+        },
+        {
+          id: 'BL-2026-022',
+          entityName: 'talent-hire@technova-careers.org',
+          entityType: 'HR Recruiter',
+          violation: 'Impersonating TechNova Systems HR Domain',
+          evidenceHash: '0x8821b0c4d7e1...33a9c8',
+          status: 'Verified Blacklisted',
+          reportedBy: 'Priya Nair (TechNova Systems)',
+          decisionReason: 'Confirmed lookalike domain impersonation by verified TechNova CISO.',
+          appealNote: null,
+          auditLogs: [
+            { time: '2026-11-26 09:15 IST', event: 'Domain Spoofing Reported by Verified Employer', actor: 'Priya Nair' },
+            { time: '2026-11-26 11:30 IST', event: 'Immediate Blacklist & Alert Broadcast', actor: 'OfferTrust Security Ops' }
+          ]
+        },
+        {
+          id: 'BL-2026-025',
+          entityName: 'Vortex SoftTech Solutions',
+          entityType: 'Fake Agency / Company',
+          violation: 'Unexplained mass offer revocation 2 days before joining across 14 students',
+          evidenceHash: '0x51c9e3a2f8d0...77b1d2',
+          status: 'Under Investigation',
+          reportedBy: 'Campus Placement Consortium',
+          decisionReason: 'Awaiting company response to show-cause notice (Deadline: 48 hrs).',
+          appealNote: null,
+          auditLogs: [
+            { time: '2026-11-28 16:20 IST', event: 'Mass Reneging Anomaly Triggered', actor: 'Placement Cell Monitor' }
+          ]
+        }
+      ],
+      notifications: [
+        { id: 1, title: 'New HR Consent Request', desc: 'Priya Nair (TechNova Systems) requested access to verify your competing offer CTC.', time: '12m ago', unread: true },
+        { id: 2, title: 'Offer Cryptographically Anchored', desc: 'FinStack Technologies offer OT-2026-9104 verified on SHA-256 ledger.', time: '2d ago', unread: true },
+        { id: 3, title: 'Fraud Shield Alert', desc: 'Lookalike domain technova-careers.org added to global blacklist.', time: '3d ago', unread: true }
+      ],
+      documentRejectionLogs: []
+    };
+
+    // -------------------------------------------------------------------------
+    // 2. TOAST & MODAL UTILITIES (Zero alert()/confirm() usage)
+    // -------------------------------------------------------------------------
+    function showToast(title, message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-slate-900 border-emerald-500 text-white',
+        warning: 'bg-slate-900 border-amber-500 text-white',
+        danger: 'bg-slate-900 border-rose-500 text-white',
+        info: 'bg-slate-900 border-indigo-500 text-white'
+      };
+      const dotColors = {
+        success: 'bg-emerald-400',
+        warning: 'bg-amber-400',
+        danger: 'bg-rose-400',
+        info: 'bg-indigo-400'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto p-3.5 rounded-xl border-l-4 shadow-xl ${colors[type] || colors.info} animate-fade-in flex items-start gap-3`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full mt-1.5 shrink-0 ${dotColors[type] || dotColors.info}"></span>
+        <div class="flex-1 text-xs">
+          <p class="font-bold">${title}</p>
+          <p class="text-slate-300 mt-0.5 leading-relaxed">${message}</p>
+        </div>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 4200);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function scrollToId(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. AI-OCR OFFER SCANNER, DOCUMENT CLASSIFIER & FRAUD DETECTION ENGINE
+    // -------------------------------------------------------------------------
+    async function extractPrintableTextFromFile(file) {
+      try {
+        const buffer = await file.arrayBuffer();
+        const bytes = new Uint8Array(buffer);
+        // Extract printable ASCII/UTF-8 tokens even from compressed/raw PDF streams & DOCX XML
+        let extracted = '';
+        let currentRun = '';
+        const maxBytes = Math.min(bytes.length, 350000); // Cap scan at 350KB for instant UI responsiveness
+        for (let i = 0; i < maxBytes; i++) {
+          const b = bytes[i];
+          if ((b >= 32 && b <= 126) || b === 10 || b === 13 || b === 9) {
+            currentRun += String.fromCharCode(b);
+          } else {
+            if (currentRun.length >= 4) {
+              extracted += currentRun + ' ';
+            }
+            currentRun = '';
+          }
+        }
+        if (currentRun.length >= 4) extracted += currentRun;
+        return extracted.replace(/\s+/g, ' ').trim();
+      } catch (err) {
+        return '';
+      }
+    }
+
+    function classifyUploadedDocument(fileName, extractedText, fileSize) {
+      const lowerName = (fileName || '').toLowerCase();
+      const lowerText = (extractedText || '').toLowerCase();
+      const combined = `${lowerName} ${lowerText}`;
+
+      // 1. Resume / CV / Academic Marksheet signals
+      const resumeFilenameKeywords = [
+        'resume', 'cv', 'curriculum_vitae', 'curriculum-vitae', 'biodata', 'bio-data',
+        'marksheet', 'mark_sheet', 'transcript', 'grade_card', 'admit_card', 'hall_ticket',
+        'invoice', 'receipt', 'syllabus', 'assignment', 'notes', 'certificate'
+      ];
+      const resumeContentKeywords = [
+        'curriculum vitae', 'career objective', 'professional summary', 'academic qualifications',
+        'educational qualification', 'education', 'technical skills', 'core competencies',
+        'work experience', 'internship experience', 'projects', 'academic projects',
+        'extracurricular', 'co-curricular', 'achievements', 'languages known',
+        'declaration:', 'i hereby declare', 'github.com/', 'linkedin.com/in/',
+        'cgpa', 'sgpa', 'semester', 'b.tech', 'b.e.', 'm.tech', 'bca', 'mca', 'hsc', 'ssc'
+      ];
+
+      // 2. Mandatory Offer Letter signals
+      const offerStrongClauses = [
+        'offer of employment', 'offer letter', 'letter of appointment', 'appointment letter',
+        'pleased to offer you', 'delighted to offer you', 'we are pleased to extend',
+        'annual compensation', 'cost to company', 'ctc', 'fixed pay', 'base salary',
+        'variable pay', 'joining bonus', 'date of joining', 'joining date', 'probation period',
+        'terms of employment', 'authorized signatory', 'human resources', 'offertrust'
+      ];
+
+      const matchedResumeName = resumeFilenameKeywords.filter(k => lowerName.includes(k));
+      const matchedResumeContent = resumeContentKeywords.filter(k => lowerText.includes(k));
+      const matchedOfferClauses = offerStrongClauses.filter(k => lowerText.includes(k));
+
+      // Check for tampered/fake markers
+      if (lowerName.includes('fake') || lowerName.includes('tamper') || lowerName.includes('forged')) {
+        return {
+          mode: 'tampered',
+          fileName,
+          matchedResumeSignals: matchedResumeContent.slice(0, 4),
+          matchedOfferSignals: matchedOfferClauses.slice(0, 4)
+        };
+      }
+
+      // Strict Resume / CV Gate:
+      // Reject if filename explicitly indicates resume/CV/marksheet OR if content has >=2 CV signals and fewer than 3 strong offer clauses
+      const isResumeByName = matchedResumeName.length > 0;
+      const isResumeByContent = matchedResumeContent.length >= 2 && matchedOfferClauses.length < 3;
+
+      if (isResumeByName || isResumeByContent) {
+        return {
+          mode: 'resume',
+          fileName,
+          detectedType: lowerName.includes('marksheet') || lowerName.includes('transcript')
+            ? 'Academic Marksheet / Transcript'
+            : 'Candidate Resume / Curriculum Vitae (CV)',
+          matchedResumeSignals: [...new Set([...matchedResumeName, ...matchedResumeContent])].slice(0, 5),
+          matchedOfferSignals: matchedOfferClauses
+        };
+      }
+
+      // Check if file is empty or completely lacks verifiable offer letter structure & digital signature metadata
+      const hasCryptographicAnchor =
+        lowerText.includes('offertrust') ||
+        lowerText.includes('ot-2026-') ||
+        lowerText.includes('adbe.pkcs7') ||
+        lowerText.includes('byterange');
+
+      const hasVerifiedOfferStructure =
+        matchedOfferClauses.length >= 3 &&
+        (lowerText.includes('ctc') || lowerText.includes('salary') || lowerText.includes('compensation')) &&
+        hasCryptographicAnchor;
+
+      if (hasVerifiedOfferStructure) {
+        return {
+          mode: 'authentic',
+          fileName,
+          matchedOfferSignals: matchedOfferClauses.slice(0, 5)
+        };
+      }
+
+      // Otherwise reject as Unverified / Non-Offer Document (Never auto-approve arbitrary PDFs!)
+      return {
+        mode: 'non_offer',
+        fileName,
+        fileSize,
+        matchedOfferSignals: matchedOfferClauses,
+        reason: fileSize === 0
+          ? 'Uploaded file is empty (0 bytes).'
+          : matchedOfferClauses.length === 0
+            ? 'No employment offer clauses, CTC structure, or employer signatory metadata found in document.'
+            : 'Document contains partial salary keywords but lacks a valid X.509 issuer digital signature or OfferTrust anchor.'
+      };
+    }
+
+    async function handleCustomFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      // Reset file input so selecting the same file again re-triggers onchange
+      event.target.value = '';
+
+      const extractedText = await extractPrintableTextFromFile(file);
+      const classification = classifyUploadedDocument(file.name, extractedText, file.size);
+      runOcrSimulation(classification.mode, file.name, classification);
+    }
+
+    function runOcrSimulation(mode, customFileName = null, classificationMeta = null) {
+      const scanStage = document.getElementById('ocr-scan-stage');
+      const resultBox = document.getElementById('ocr-result-box');
+      const statusLabel = document.getElementById('ocr-status-label');
+      const progressPct = document.getElementById('ocr-progress-pct');
+      const progressBar = document.getElementById('ocr-progress-bar');
+      const stepDetail = document.getElementById('ocr-step-detail');
+
+      resultBox.classList.add('hidden');
+      scanStage.classList.remove('hidden');
+
+      const steps = [
+        { pct: 32, label: 'Step 1/3: AI Document Type Classification...', detail: 'Scanning document layout, sections & structural semantics (Offer vs. Resume/CV)...' },
+        { pct: 68, label: 'Step 2/3: Extracting CTC & Signatory Entities...', detail: 'Parsing compensation breakdown, employer CIN, and X.509 digital seal...' },
+        { pct: 100, label: 'Step 3/3: Forensic Integrity & Ledger Check...', detail: 'Validating SHA-256 hash consistency and zero-trust policy rules...' }
+      ];
+
+      let idx = 0;
+      const interval = setInterval(() => {
+        if (idx < steps.length) {
+          statusLabel.textContent = steps[idx].label;
+          progressPct.textContent = steps[idx].pct + '%';
+          progressBar.style.width = steps[idx].pct + '%';
+          stepDetail.textContent = steps[idx].detail;
+          idx++;
+        } else {
+          clearInterval(interval);
+          scanStage.classList.add('hidden');
+          renderOcrOutcome(mode, customFileName, classificationMeta);
+        }
+      }, 450);
+    }
+
+    function logRejectedDocumentAudit(fileName, rejectCode, reason) {
+      const timestamp = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) + ' IST';
+      state.documentRejectionLogs.unshift({
+        time: timestamp,
+        fileName,
+        code: rejectCode,
+        reason
+      });
+
+      // Also record on candidate's primary active offer audit trail or notifications so Admin/Candidate can inspect
+      if (state.offers.length > 0) {
+        state.offers[0].auditTrail.unshift({
+          time: `Today (${timestamp})`,
+          event: `${rejectCode}: Rejected '${fileName}'`,
+          actor: 'AI Document Classifier Gate',
+          hash: 'BLOCKED'
+        });
+      }
+    }
+
+    function renderOcrOutcome(mode, customFileName, classificationMeta = null) {
+      const resultBox = document.getElementById('ocr-result-box');
+      resultBox.classList.remove('hidden');
+
+      if (mode === 'resume') {
+        const fileName = customFileName || 'Aarav_Sharma_SDE_Resume_2026.pdf';
+        const detectedType = (classificationMeta && classificationMeta.detectedType) || 'Candidate Resume / Curriculum Vitae (CV)';
+        const signals = (classificationMeta && classificationMeta.matchedResumeSignals && classificationMeta.matchedResumeSignals.length > 0)
+          ? classificationMeta.matchedResumeSignals.join(', ')
+          : 'Education, Technical Skills, Projects, GitHub/LinkedIn profile, Career Objective';
+
+        logRejectedDocumentAudit(fileName, 'DOC_TYPE_REJECTED', `Detected ${detectedType} instead of Offer Letter`);
+
+        resultBox.innerHTML = `
+          <div class="p-4 rounded-xl bg-rose-50 border-2 border-rose-400 space-y-2.5 animate-fade-in">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold tracking-wide">
+                  ✕ INVALID DOCUMENT TYPE — RESUME / CV DETECTED
+                </span>
+                <h4 class="text-xs font-bold text-rose-950 mt-1.5 break-all">${fileName}</h4>
+              </div>
+              <span class="font-mono-code text-[10px] font-bold px-2 py-0.5 rounded bg-rose-200 text-rose-900 shrink-0">REJECTED</span>
+            </div>
+            <p class="text-[11px] text-rose-900 leading-relaxed">
+              <strong>Upload Blocked:</strong> This file was classified as a <strong>${detectedType}</strong>, not an official recruitment offer letter. Candidate resumes cannot be added to the Verified Offer Vault.
+            </p>
+            <div class="p-2.5 rounded-lg bg-white/90 border border-rose-200 text-[11px] space-y-1">
+              <p class="text-slate-600"><strong class="text-rose-800">Detected Non-Offer Signals:</strong> <span class="font-mono-code text-[10px] text-slate-800">${signals}</span></p>
+              <p class="text-slate-600"><strong class="text-slate-800">Audit Event Logged:</strong> <span class="font-mono-code text-[10px] text-rose-700">DOC_TYPE_REJECTED (Vault Write Blocked)</span></p>
+            </div>
+            <p class="text-[11px] text-rose-800 font-medium">
+              Please upload an official employer-issued Offer Letter PDF containing role designation, CTC breakdown, and corporate signatory details.
+            </p>
+          </div>
+        `;
+        showToast('Invalid Document Rejected', `Resume/CV "${fileName}" was blocked by the AI Document Classifier.`, 'danger');
+        return;
+      }
+
+      if (mode === 'non_offer') {
+        const fileName = customFileName || 'Document_Upload.pdf';
+        const reason = (classificationMeta && classificationMeta.reason) ||
+          'Document lacks verifiable employment offer clauses, CTC breakdown, and cryptographic issuer signature.';
+
+        logRejectedDocumentAudit(fileName, 'NON_OFFER_REJECTED', reason);
+
+        resultBox.innerHTML = `
+          <div class="p-4 rounded-xl bg-amber-50 border-2 border-amber-400 space-y-2.5 animate-fade-in">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-bold tracking-wide">
+                  ⚠ UNVERIFIED / NON-OFFER DOCUMENT — MISSING OFFER CLAUSES
+                </span>
+                <h4 class="text-xs font-bold text-amber-950 mt-1.5 break-all">${fileName}</h4>
+              </div>
+              <span class="font-mono-code text-[10px] font-bold px-2 py-0.5 rounded bg-amber-200 text-amber-950 shrink-0">BLOCKED</span>
+            </div>
+            <p class="text-[11px] text-amber-950 leading-relaxed">
+              <strong>Verification Failed:</strong> ${reason}
+            </p>
+            <div class="p-2.5 rounded-lg bg-white/90 border border-amber-200 text-[11px] text-slate-700">
+              <strong>Required for Vault Entry:</strong> Official employer letterhead, explicit Fixed/Variable CTC breakdown, and valid X.509 digital signature or OfferTrust Ledger ID.
+            </div>
+          </div>
+        `;
+        showToast('Non-Offer File Rejected', `"${fileName}" does not contain a verifiable offer letter.`, 'warning');
+        return;
+      }
+
+      if (mode === 'authentic') {
+        const fileName = customFileName || 'Razorpay_SDE1_Offer_2026_Signed.pdf';
+        resultBox.innerHTML = `
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-300 space-y-3 animate-fade-in">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">
+                  ✓ VERIFIED OFFER LETTER &amp; SIGNATURE VALID
+                </span>
+                <h4 class="text-xs font-bold text-emerald-950 mt-1.5 break-all">${fileName}</h4>
+              </div>
+              <span class="font-mono-code text-[11px] font-bold text-emerald-800">Score: 99/100</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-[11px] bg-white/80 p-2.5 rounded-lg border border-emerald-200">
+              <div><span class="text-slate-500">Doc Class:</span> <strong class="text-emerald-800">Official Offer Letter</strong></div>
+              <div><span class="text-slate-500">Extracted Org:</span> <strong class="text-slate-900">Razorpay Software Pvt Ltd</strong></div>
+              <div><span class="text-slate-500">OCR Total CTC:</span> <strong class="text-emerald-700 font-mono-code">₹22.0 LPA</strong></div>
+              <div><span class="text-slate-500">Fixed / Variable:</span> <strong class="text-slate-900 font-mono-code">₹17.5L / ₹4.5L</strong></div>
+            </div>
+            <button onclick="importScannedOfferToVault()" class="w-full py-2 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition">
+              + Add Verified Offer to My Vault
+            </button>
+          </div>
+        `;
+      } else {
+        const fileName = customFileName || 'Unverified_Offer_CTC_36LPA.pdf';
+        state.stats.fraudBlocked += 1;
+        document.getElementById('stat-fraud').textContent = state.stats.fraudBlocked;
+
+        resultBox.innerHTML = `
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-300 space-y-2.5 animate-fade-in">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold">
+                  ✕ TAMPERING &amp; FORGERY DETECTED
+                </span>
+                <h4 class="text-xs font-bold text-rose-950 mt-1.5 break-all">${fileName}</h4>
+              </div>
+              <span class="font-mono-code text-[11px] font-bold text-rose-700">Risk: CRITICAL</span>
+            </div>
+            <ul class="text-[11px] text-rose-900 space-y-1 list-disc pl-4">
+              <li><strong>Font Layer Anomaly:</strong> Salary figure "₹36.0 LPA" uses unembedded Helvetica overlay over original body text.</li>
+              <li><strong>Broken Cryptographic Seal:</strong> Document modified 42 hours after issuer timestamp; SHA-256 hash mismatch.</li>
+              <li><strong>Domain Spoof Warning:</strong> Reply-to header routes to non-corporate free mail relay.</li>
+            </ul>
+            <button onclick="switchSection('governance')" class="w-full py-2 px-3 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-xs font-semibold transition">
+              Escalate Evidence to Blacklist Governance →
+            </button>
+          </div>
+        `;
+        showToast('Fake Offer Blocked', 'AI-OCR Forensics detected post-signature CTC tampering.', 'danger');
+      }
+    }
+
+    function importScannedOfferToVault() {
+      const exists = state.offers.some(o => o.id === 'OT-2026-9450');
+      if (exists) {
+        showToast('Already in Vault', 'Offer OT-2026-9450 is already anchored in your vault.', 'info');
+        return;
+      }
+      state.offers.unshift({
+        id: 'OT-2026-9450',
+        candidateId: state.candidate.id,
+        candidateName: state.candidate.name,
+        company: 'Razorpay Software Pvt Ltd',
+        companyTier: 'High-Growth FinTech',
+        role: 'SDE-1 (Payments Core)',
+        location: 'Bengaluru, KA',
+        fixed: 17.5,
+        variable: 2.0,
+        bonus: 2.5,
+        totalCtc: 22.0,
+        status: 'Offered',
+        verificationStatus: 'Verified',
+        hash: '0x6c91e4f2a8b1...55d0c3',
+        issuedDate: '2026-11-29',
+        expiryDate: '2026-12-18',
+        issuerEmail: 'talent@razorpay.com',
+        auditTrail: [
+          { time: '2026-11-29 16:20 IST', event: 'AI-OCR Verified & X.509 Signature Confirmed', actor: 'OfferTrust Forensic Engine', hash: '0x6c91e4f2...55d0c3' }
+        ]
+      });
+      state.stats.verifiedOffers += 1;
+      document.getElementById('stat-offers').textContent = state.stats.verifiedOffers.toLocaleString();
+      document.getElementById('ocr-result-box').classList.add('hidden');
+      showToast('Offer Added to Vault', 'Razorpay (OT-2026-9450) verified and added to your active offers.', 'success');
+      renderAll();
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. OFFER COMPARISON MATRIX MODAL
+    // -------------------------------------------------------------------------
+    function openCompareModal() {
+      const candOffers = state.offers.filter(o => o.candidateId === state.candidate.id);
+      const body = document.getElementById('compare-modal-body');
+
+      body.innerHTML = `
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50">
+                <th class="py-3 px-4 font-bold text-slate-500 uppercase text-[10px]">Parameter</th>
+                ${candOffers.map(o => `
+                  <th class="py-3 px-4">
+                    <span class="font-mono-code text-[10px] text-indigo-600 block">${o.id}</span>
+                    <span class="text-sm font-extrabold text-slate-900">${o.company}</span>
+                  </th>
+                `).join('')}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-600">Role</td>
+                ${candOffers.map(o => `<td class="py-3 px-4 font-medium text-slate-900">${o.role}</td>`).join('')}
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-600">Location</td>
+                ${candOffers.map(o => `<td class="py-3 px-4 text-slate-700">${o.location}</td>`).join('')}
+              </tr>
+              <tr class="bg-indigo-50/40">
+                <td class="py-3 px-4 font-bold text-indigo-950">Total Verified CTC</td>
+                ${candOffers.map(o => `<td class="py-3 px-4 font-extrabold text-indigo-700 text-sm font-mono-code">₹${o.totalCtc.toFixed(1)} LPA</td>`).join('')}
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-600">Guaranteed Fixed Base</td>
+                ${candOffers.map(o => `<td class="py-3 px-4 font-bold text-slate-900 font-mono-code">₹${o.fixed.toFixed(1)} LPA</td>`).join('')}
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-600">Variable + Joining/ESOP</td>
+                ${candOffers.map(o => `<td class="py-3 px-4 text-slate-700 font-mono-code">₹${(o.variable + o.bonus).toFixed(1)} LPA</td>`).join('')}
+              </tr>
+              <tr class="bg-emerald-50/40">
+                <td class="py-3 px-4 font-semibold text-emerald-900">Est. Monthly Pre-Tax Fixed</td>
+                ${candOffers.map(o => `<td class="py-3 px-4 font-bold text-emerald-700 font-mono-code">₹${Math.round((o.fixed * 100000) / 12).toLocaleString('en-IN')}/mo</td>`).join('')}
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-600">Current Status</td>
+                ${candOffers.map(o => `<td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${getStatusBadge(o.status)}">${o.status}</span></td>`).join('')}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+      document.getElementById('compare-modal').classList.remove('hidden');
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. HR & COMPANY PORTAL LOGIC
+    // -------------------------------------------------------------------------
+    function handleIssueOffer(e) {
+      e.preventDefault();
+      const candId = document.getElementById('hr-cand-id').value.trim();
+      const candName = document.getElementById('hr-cand-name').value.trim();
+      const role = document.getElementById('hr-role').value.trim();
+      const location = document.getElementById('hr-location').value.trim();
+      const fixed = parseFloat(document.getElementById('hr-fixed').value) || 0;
+      const variable = parseFloat(document.getElementById('hr-variable').value) || 0;
+      const bonus = parseFloat(document.getElementById('hr-bonus').value) || 0;
+      const expiry = document.getElementById('hr-expiry').value;
+      const company = document.getElementById('hr-company').value;
+
+      const totalCtc = fixed + variable + bonus;
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      const newOfferId = `OT-2026-${randomNum}`;
+      const randomHash = '0x' + Math.random().toString(16).substring(2, 10) + '...' + Math.random().toString(16).substring(2, 8);
+
+      const newOffer = {
+        id: newOfferId,
+        candidateId: candId,
+        candidateName: candName,
+        company: company,
+        companyTier: 'Tier-1 Product',
+        role: role,
+        location: location,
+        fixed,
+        variable,
+        bonus,
+        totalCtc,
+        status: 'Offered',
+        verificationStatus: 'Verified',
+        hash: randomHash,
+        issuedDate: '2026-11-29',
+        expiryDate: expiry,
+        issuerEmail: 'priya.nair@technovasystems.in',
+        auditTrail: [
+          { time: 'Just now (2026-11-29)', event: 'Cryptographically Signed & Issued by TechNova HR', actor: 'Priya Nair (Verified HR)', hash: randomHash },
+          { time: 'Just now (2026-11-29)', event: 'Anchored to Candidate Vault', actor: candId, hash: 'Verified OK' }
+        ]
+      };
+
+      state.offers.unshift(newOffer);
+      state.stats.verifiedOffers += 1;
+      document.getElementById('stat-offers').textContent = state.stats.verifiedOffers.toLocaleString();
+
+      state.notifications.unshift({
+        id: Date.now(),
+        title: `New Official Offer: ${company}`,
+        desc: `${role} (₹${totalCtc.toFixed(1)} LPA) issued under ID ${newOfferId}.`,
+        time: 'Just now',
+        unread: true
+      });
+
+      showToast(
+        'Official Offer Issued & Anchored',
+        `Offer ${newOfferId} (₹${totalCtc.toFixed(1)} LPA) issued to ${candName}. Switch to Candidate Portal to inspect it live!`,
+        'success'
+      );
+      renderAll();
+    }
+
+    function runHrCandidateCheck() {
+      const searchId = document.getElementById('hr-search-cand-input').value.trim().toUpperCase();
+      const resultDiv = document.getElementById('hr-candidate-check-result');
+
+      if (searchId !== state.candidate.id) {
+        resultDiv.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+            No candidate profile found for <strong class="font-mono-code">${searchId}</strong>. Try <button onclick="document.getElementById('hr-search-cand-input').value='CAND-2026-0419'; runHrCandidateCheck();" class="text-indigo-600 font-mono-code underline font-semibold">CAND-2026-0419</button>.
+          </div>`;
+        return;
+      }
+
+      // Check TechNova Systems consent status
+      const techNovaReq = state.consentRequests.find(r => r.company === 'TechNova Systems');
+      const candOffers = state.offers.filter(o => o.candidateId === searchId && o.status !== 'Declined' && o.status !== 'Withdrawn');
+
+      if (!techNovaReq || techNovaReq.status !== 'Approved') {
+        resultDiv.innerHTML = `
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-300 space-y-2.5 animate-fade-in">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-950 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" /></svg>
+                Consent Gate Locked (${techNovaReq ? techNovaReq.status : 'Not Requested'})
+              </span>
+              <span class="font-mono-code text-[10px] px-2 py-0.5 rounded bg-amber-200/70 text-amber-900">Zero-Trust Enforced</span>
+            </div>
+            <p class="text-[11px] text-amber-900 leading-relaxed">
+              Candidate <strong>Aarav Sharma (${searchId})</strong> has not yet approved compensation visibility for <strong>TechNova Systems</strong>.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button onclick="sendConsentPing()" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-semibold transition">
+                Ping Candidate for Consent
+              </button>
+              <button onclick="switchRole('candidate')" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-amber-900 hover:bg-amber-100 text-[11px] font-semibold transition">
+                Switch to Candidate &amp; Approve →
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        // Consent Approved! Enforce candidate's granular privacy toggles
+        const showExistence = state.candidate.privacy.existence;
+        const showCtc = state.candidate.privacy.ctc;
+        const maskCompany = state.candidate.privacy.maskCompany;
+
+        resultDiv.innerHTML = `
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-300 space-y-3 animate-fade-in">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-950 flex items-center gap-1.5">
+                ✓ Candidate Consent Verified (REQ-501)
+              </span>
+              <span class="font-mono-code text-[10px] bg-emerald-600 text-white px-2 py-0.5 rounded">Audit Logged</span>
+            </div>
+            <div class="text-xs text-emerald-950 space-y-2">
+              <p><strong>Competing Offer Existence:</strong> ${showExistence ? `<span class="font-bold text-indigo-700">Yes — Holds ${candOffers.length} Verified Active Offer(s)</span>` : '<span class="text-slate-500 italic">Hidden by Candidate Policy</span>'}</p>
+              ${showExistence ? `
+                <div class="space-y-1.5">
+                  ${candOffers.map(o => `
+                    <div class="p-2.5 rounded-lg bg-white border border-emerald-200 flex items-center justify-between text-[11px]">
+                      <div>
+                        <p class="font-bold text-slate-900">${maskCompany ? 'Verified Tier-1 Employer (Masked)' : o.company}</p>
+                        <p class="text-slate-500">${o.role} • Status: <strong>${o.status}</strong></p>
+                      </div>
+                      <div class="text-right font-mono-code">
+                        ${showCtc ? `
+                          <p class="font-bold text-emerald-700">₹${o.totalCtc.toFixed(1)} LPA</p>
+                          <p class="text-[10px] text-slate-500">Fixed: ₹${o.fixed.toFixed(1)}L</p>
+                        ` : `<span class="text-slate-400 italic">CTC Masked</span>`}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function sendConsentPing() {
+      const req = state.consentRequests.find(r => r.company === 'TechNova Systems');
+      if (req) req.status = 'Pending';
+      showToast('Consent Request Sent', 'Real-time consent approval prompt delivered to Aarav Sharma.', 'info');
+      renderAll();
+    }
+
+    function verifyOfferIdLookup(presetId = null) {
+      const input = document.getElementById('offer-id-lookup-input');
+      if (presetId) input.value = presetId;
+      const query = input.value.trim().toUpperCase();
+      const box = document.getElementById('offer-id-lookup-result');
+      box.classList.remove('hidden');
+
+      const found = state.offers.find(o => o.id === query);
+      if (found) {
+        box.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs space-y-1.5 animate-fade-in">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-emerald-900">✓ Authentic Ledger Record (${found.id})</span>
+              <span class="font-mono-code text-[10px] text-emerald-700">${found.hash}</span>
+            </div>
+            <p class="text-slate-700">Issued by <strong>${found.company}</strong> to <strong>${found.candidateName}</strong> (${found.candidateId}) for <strong>${found.role}</strong>.</p>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[11px] text-slate-500">Current Ledger Status: <strong>${found.status}</strong></span>
+              <button onclick="openAuditModal('${found.id}')" class="text-indigo-600 font-semibold hover:underline">View Full Audit Trail →</button>
+            </div>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-300 text-xs space-y-1 animate-fade-in">
+            <p class="font-bold text-rose-900">✕ Unrecognized or Forged Offer ID (${query || 'EMPTY'})</p>
+            <p class="text-rose-800 text-[11px]">No matching cryptographic signature exists on OfferTrust. Do not rely on this document without escalating to Fraud Governance.</p>
+          </div>
+        `;
+      }
+    }
+
+    function renderHrOffersTable() {
+      const tbody = document.getElementById('hr-offers-table-body');
+      tbody.innerHTML = state.offers.map(o => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="py-3 px-4 font-mono-code font-bold text-indigo-600">${o.id}</td>
+          <td class="py-3 px-4">
+            <p class="font-semibold text-slate-900">${o.candidateName}</p>
+            <p class="text-[10px] font-mono-code text-slate-400">${o.candidateId}</p>
+          </td>
+          <td class="py-3 px-4">
+            <p class="font-semibold text-slate-800">${o.company}</p>
+            <p class="text-[11px] text-slate-500">${o.role}</p>
+          </td>
+          <td class="py-3 px-4 font-mono-code font-bold text-slate-900">₹${o.totalCtc.toFixed(1)} LPA</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${getStatusBadge(o.status)}">${o.status}</span>
+          </td>
+          <td class="py-3 px-4 text-right">
+            <button onclick="openAuditModal('${o.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 text-indigo-700 font-semibold transition">
+              Inspect Hash
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. ADMIN & PLACEMENT CELL RENDERING
+    // -------------------------------------------------------------------------
+    function renderAdminPortal() {
+      document.getElementById('admin-flagged-count').textContent = `${state.blacklist.length} Cases`;
+
+      const masterList = document.getElementById('admin-master-offers-list');
+      masterList.innerHTML = state.offers.map(o => `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono-code font-bold text-indigo-600">${o.id}</span>
+              <span class="font-bold text-slate-900">${o.candidateName}</span>
+              <span class="text-slate-400">→</span>
+              <span class="font-semibold text-slate-800">${o.company}</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-0.5">${o.role} • Verified CTC: <strong>₹${o.totalCtc.toFixed(1)} LPA</strong> • Hash: <span class="font-mono-code">${o.hash}</span></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${getStatusBadge(o.status)}">${o.status}</span>
+            <button onclick="openAuditModal('${o.id}')" class="text-indigo-600 hover:underline font-semibold">Logs</button>
+          </div>
+        </div>
+      `).join('');
+
+      const priorityList = document.getElementById('admin-priority-cases');
+      priorityList.innerHTML = state.blacklist.slice(0, 3).map(item => `
+        <div class="p-3.5 rounded-xl border border-rose-200/80 bg-rose-50/40 space-y-2 text-xs">
+          <div class="flex items-start justify-between gap-2">
+            <p class="font-bold text-slate-900">${item.entityName}</p>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${
+              item.status === 'Verified Blacklisted' ? 'bg-rose-600 text-white' :
+              item.status === 'Appeal Submitted' ? 'bg-indigo-600 text-white' : 'bg-amber-500 text-white'
+            }">${item.status}</span>
+          </div>
+          <p class="text-[11px] text-slate-600">${item.violation}</p>
+          <div class="flex items-center justify-between pt-1">
+            <span class="font-mono-code text-[10px] text-slate-400">${item.id}</span>
+            <button onclick="openAppealModal('${item.id}')" class="text-indigo-700 font-semibold hover:underline">
+              Review / Adjudicate →
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. TRANSPARENCY & ANALYTICS CHARTS
+    // -------------------------------------------------------------------------
+    function renderAnalyticsCharts() {
+      const tier = document.getElementById('analytics-tier-filter').value;
+      const multiplier = tier === 'tier1' ? 1.25 : tier === 'fintech' ? 1.18 : tier === 'enterprise' ? 0.85 : 1.0;
+
+      const rolesData = [
+        { role: 'Software Development Engineer (SDE-1)', fixed: 16.2 * multiplier, variable: 4.3 * multiplier, sampleSize: 540 },
+        { role: 'Product Manager (APM / PM-1)', fixed: 17.8 * multiplier, variable: 4.7 * multiplier, sampleSize: 215 },
+        { role: 'Data Scientist / ML Engineer', fixed: 16.8 * multiplier, variable: 4.1 * multiplier, sampleSize: 310 },
+        { role: 'DevOps & Cloud Security Engineer', fixed: 14.5 * multiplier, variable: 3.2 * multiplier, sampleSize: 198 },
+        { role: 'Data & Business Analyst', fixed: 10.4 * multiplier, variable: 2.1 * multiplier, sampleSize: 165 }
+      ];
+
+      const maxTotal = 30;
+      const container = document.getElementById('analytics-bars-container');
+      container.innerHTML = rolesData.map(d => {
+        const total = d.fixed + d.variable;
+        const fixedPct = Math.min(100, (d.fixed / maxTotal) * 100);
+        const varPct = Math.min(100 - fixedPct, (d.variable / maxTotal) * 100);
+        return `
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between text-xs gap-1">
+              <div>
+                <span class="font-bold text-slate-900">${d.role}</span>
+                <span class="text-[11px] text-slate-400 ml-2">(${d.sampleSize} verified offers)</span>
+              </div>
+              <div class="font-mono-code font-bold text-slate-900">
+                Median CTC: ₹${total.toFixed(1)} LPA <span class="text-[11px] font-normal text-slate-500">(₹${d.fixed.toFixed(1)}L Fixed)</span>
+              </div>
+            </div>
+            <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden flex p-0.5 border border-slate-200/80">
+              <div class="bg-indigo-600 h-full rounded-l-full transition-all duration-500" style="width: ${fixedPct}%" title="Fixed Base: ₹${d.fixed.toFixed(1)} LPA"></div>
+              <div class="bg-emerald-500 h-full rounded-r-full transition-all duration-500" style="width: ${varPct}%" title="Variable/ESOP: ₹${d.variable.toFixed(1)} LPA"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 11. FRAUD REPORTING, BLACKLIST & APPEALS GOVERNANCE
+    // -------------------------------------------------------------------------
+    function handleFraudReportSubmit(e) {
+      e.preventDefault();
+      const entityType = document.getElementById('fraud-entity-type').value;
+      const entityName = document.getElementById('fraud-entity-name').value.trim();
+      const violation = document.getElementById('fraud-violation').value;
+      const evidence = document.getElementById('fraud-evidence').value.trim();
+
+      const newId = `BL-2026-0${Math.floor(26 + Math.random() * 70)}`;
+      const evHash = '0x' + Math.random().toString(16).substring(2, 10) + '...' + Math.random().toString(16).substring(2, 8);
+
+      state.blacklist.unshift({
+        id: newId,
+        entityName,
+        entityType,
+        violation,
+        evidenceHash: evHash,
+        status: 'Under Investigation',
+        reportedBy: `Active Session (${state.currentRole.toUpperCase()})`,
+        decisionReason: `Evidence logged: "${evidence}". Pending multi-party arbitrator review.`,
+        appealNote: null,
+        auditLogs: [
+          { time: 'Just now (2026-11-29)', event: 'Fraud Report Submitted with Forensic Evidence', actor: `${state.currentRole.toUpperCase()} Portal` },
+          { time: 'Just now (2026-11-29)', event: 'Evidence Hash Anchored & Queued for Review', actor: 'OfferTrust Sentinel' }
+        ]
+      });
+
+      document.getElementById('blacklist-count-pill').textContent = state.blacklist.length;
+      document.getElementById('fraud-entity-name').value = '';
+      document.getElementById('fraud-evidence').value = '';
+
+      showToast('Fraud Report Logged', `Case ${newId} created and anchored with SHA-256 evidence hash.`, 'warning');
+      renderBlacklistTable();
+      renderAdminPortal();
+    }
+
+    function renderBlacklistTable() {
+      const tbody = document.getElementById('blacklist-table-body');
+      document.getElementById('blacklist-count-pill').textContent = state.blacklist.length;
+
+      tbody.innerHTML = state.blacklist.map(item => {
+        const badgeStyle =
+          item.status === 'Verified Blacklisted' ? 'bg-rose-100 text-rose-800 border-rose-200' :
+          item.status === 'Appeal Submitted' ? 'bg-indigo-100 text-indigo-800 border-indigo-200' :
+          item.status === 'Cleared / Appeal Upheld' ? 'bg-emerald-100 text-emerald-800 border-emerald-200' :
+          'bg-amber-100 text-amber-800 border-amber-200';
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3.5 px-4">
+              <span class="font-mono-code text-[10px] text-slate-400 block">${item.id} • ${item.entityType}</span>
+              <p class="font-bold text-slate-900 mt-0.5">${item.entityName}</p>
+            </td>
+            <td class="py-3.5 px-4 max-w-xs">
+              <p class="text-slate-700 font-medium">${item.violation}</p>
+              <p class="font-mono-code text-[10px] text-slate-400 mt-0.5">Evidence: ${item.evidenceHash}</p>
+            </td>
+            <td class="py-3.5 px-4">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeStyle}">${item.status}</span>
+            </td>
+            <td class="py-3.5 px-4 text-right space-x-1.5 whitespace-nowrap">
+              <button onclick="openBlacklistAuditModal('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold transition">
+                Audit Logs
+              </button>
+              <button onclick="openAppealModal('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold transition">
+                Appeal / Review
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openAuditModal(offerId) {
+      const offer = state.offers.find(o => o.id === offerId);
+      if (!offer) return;
+
+      const body = document.getElementById('audit-modal-body');
+      body.innerHTML = `
+        <div class="p-4 rounded-xl bg-slate-900 text-white space-y-2 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-code text-emerald-400 font-bold">${offer.id}</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold">SHA-256 Verified</span>
+          </div>
+          <p class="text-sm font-bold">${offer.company} — ${offer.role}</p>
+          <p class="text-slate-400 font-mono-code text-[11px]">Merkle Anchor: ${offer.hash}</p>
+        </div>
+
+        <div class="space-y-3 pt-1">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Chronological Verification Events</h4>
+          <div class="border-l-2 border-emerald-500 ml-2 pl-4 space-y-4">
+            ${offer.auditTrail.map(log => `
+              <div class="relative">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 absolute -left-[21px] top-1 ring-4 ring-white"></span>
+                <p class="text-[11px] font-mono-code text-slate-400">${log.time}</p>
+                <p class="text-xs font-bold text-slate-900 mt-0.5">${log.event}</p>
+                <p class="text-[11px] text-slate-600">Actor: ${log.actor} • Proof: <span class="font-mono-code text-indigo-600">${log.hash}</span></p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('audit-modal').classList.remove('hidden');
+    }
+
+    function openBlacklistAuditModal(caseId) {
+      const item = state.blacklist.find(b => b.id === caseId);
+      if (!item) return;
+
+      const body = document.getElementById('audit-modal-body');
+      body.innerHTML = `
+        <div class="p-4 rounded-xl bg-rose-950 text-white space-y-1.5 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-code text-rose-300 font-bold">${item.id}</span>
+            <span class="px-2 py-0.5 rounded bg-white/10 text-white text-[10px] font-semibold">${item.status}</span>
+          </div>
+          <p class="text-sm font-bold">${item.entityName}</p>
+          <p class="text-rose-200 text-[11px]">Evidence Hash: <span class="font-mono-code">${item.evidenceHash}</span></p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+          <p class="font-bold text-slate-800">Recorded Governance Rationale:</p>
+          <p class="text-slate-600">${item.decisionReason}</p>
+          ${item.appealNote ? `<p class="text-indigo-700 font-medium pt-1">Appeal Statement: "${item.appealNote}"</p>` : ''}
+        </div>
+        <div class="border-l-2 border-rose-500 ml-2 pl-4 space-y-3">
+          ${item.auditLogs.map(log => `
+            <div class="relative">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500 absolute -left-[21px] top-1 ring-4 ring-white"></span>
+              <p class="text-[11px] font-mono-code text-slate-400">${log.time}</p>
+              <p class="text-xs font-bold text-slate-900">${log.event}</p>
+              <p class="text-[11px] text-slate-600">By: ${log.actor}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      document.getElementById('audit-modal').classList.remove('hidden');
+    }
+
+    function openAppealModal(caseId) {
+      const item = state.blacklist.find(b => b.id === caseId);
+      if (!item) return;
+
+      document.getElementById('appeal-modal-title').textContent = `Governance Review & Appeal: ${item.id}`;
+      const body = document.getElementById('appeal-modal-body');
+
+      body.innerHTML = `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <p class="font-bold text-slate-900 text-sm">${item.entityName}</p>
+          <p class="text-slate-600">Current Status: <strong>${item.status}</strong></p>
+          <p class="text-slate-500 text-[11px]">${item.decisionReason}</p>
+        </div>
+
+        <form onsubmit="submitAppealOrDecision(event, '${item.id}')" class="space-y-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Action / Governance Resolution</label>
+            <select id="appeal-action-select" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+              <option value="Appeal Submitted">Submit Formal Entity Appeal &amp; Counter-Evidence</option>
+              <option value="Verified Blacklisted">Admin Ruling: Confirm Permanent Blacklist</option>
+              <option value="Cleared / Appeal Upheld">Admin Ruling: Uphold Appeal &amp; Clear Flag</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Official Explanation / Arbitrator Notes</label>
+            <textarea id="appeal-notes-input" rows="3" required placeholder="Enter verified justification or counter-evidence hash..." class="w-full px-3 py-2 rounded-xl border border-slate-300">${item.appealNote || ''}</textarea>
+          </div>
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
+            Record Decision on Governance Ledger
+          </button>
+        </form>
+      `;
+      document.getElementById('appeal-modal').classList.remove('hidden');
+    }
+
+    function submitAppealOrDecision(e, caseId) {
+      e.preventDefault();
+      const item = state.blacklist.find(b => b.id === caseId);
+      if (!item) return;
+
+      const newStatus = document.getElementById('appeal-action-select').value;
+      const notes = document.getElementById('appeal-notes-input').value.trim();
+
+      item.status = newStatus;
+      if (newStatus === 'Appeal Submitted') {
+        item.appealNote = notes;
+      } else {
+        item.decisionReason = notes;
+      }
+
+      item.auditLogs.push({
+        time: 'Just now (2026-11-29)',
+        event: `Status Updated to '${newStatus}'`,
+        actor: `${state.currentRole.toUpperCase()} Governance Action`
+      });
+
+      closeModal('appeal-modal');
+      showToast('Governance Ledger Updated', `Case ${caseId} status set to '${newStatus}'.`, 'success');
+      renderBlacklistTable();
+      renderAdminPortal();
+    }
+
+    // -------------------------------------------------------------------------
+    // 12. MASTER RENDER INITIALIZER
+    // -------------------------------------------------------------------------
+    function renderAll() {
+      renderNotifications();
+      renderCandidatePortal();
+      renderHrOffersTable();
+      runHrCandidateCheck();
+      renderAdminPortal();
+      renderBlacklistTable();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
